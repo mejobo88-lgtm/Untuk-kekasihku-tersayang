@@ -1,0 +1,188 @@
+<body>
+
+<div class="container">
+
+    <div class="envelope" onclick="bukaAmplop()">
+        <div class="flap" id="flap"></div>
+        <div class="letter">
+            💌
+        </div>
+    </div>
+
+    <p class="klik">Klik amplopnya</p>
+
+    <div class="card" id="pesan">
+        <h1>❤️Untuk Kekasihku Adit❤️</h1>
+
+        <p>
+            Hai <b>ADIT PRASTIYO</b> 🌹<br><br>
+
+            Dari sekian banyak orang di dunia ini,
+            aku bersyukur karena dipertemukan denganmu. ❤️<br><br>
+
+            Love you sayangku,<br>
+            aku mencintaimu selamanya.<br><br>
+
+            Terima kasih sudah hadir,
+            menemani hari-hariku,
+            dan menjadi alasan di balik senyumku. 🥰<br><br>
+
+            Semoga kita selalu bersama,
+            sekarang, esok, dan selamanya. ❤️
+        </p>
+    </div>
+
+</div>
+
+<style>
+
+.envelope{
+    position:relative;
+    width:220px;
+    height:140px;
+    background:#ff4d88;
+    margin:auto;
+    cursor:pointer;
+    border-radius:0 0 10px 10px;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-top:80px solid #ff80ab;
+    transform-origin:top;
+    transition:1s;
+    z-index:3;
+}
+
+.flap.open{
+    transform:rotateX(180deg);
+}
+
+.letter{
+    position:absolute;
+    width:180px;
+    height:110px;
+    background:white;
+    left:20px;
+    bottom:10px;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    transition:1s;
+}
+
+.letter.up{
+    transform:translateY(-120px);
+}
+
+.klik{
+    margin-top:20px;
+    color:white;
+    font-size:20px;
+}
+
+.card{
+    display:none;
+    margin-top:30px;
+    background:rgba(255,255,255,.95);
+    padding:25px;
+    border-radius:20px;
+    max-width:420px;
+    animation:muncul 1s ease;
+}
+.petal,.love{
+    position:fixed;
+    pointer-events:none;
+    z-index:999;
+}
+
+.petal{
+    font-size:24px;
+    animation:petalFall linear forwards;
+}
+
+.love{
+    font-size:22px;
+    animation:loveFly 3s ease-out forwards;
+}
+
+@keyframes petalFall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+@keyframes loveFly{
+    0%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:translateY(-250px) scale(2);
+    }
+}
+@keyframes muncul{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+</style>
+
+<script>
+
+function bukaAmplop(){
+    document.getElementById("flap").classList.add("open");
+    document.querySelector(".letter").classList.add("up");
+    // Hati keluar dari amplop
+    for(let i=0;i<30;i++){
+        const love=document.createElement("div");
+        love.className="love";
+        love.innerHTML="❤️";
+        love.style.left=(window.innerWidth/2 +
+            (Math.random()*200-100))+"px";
+        love.style.top=(window.innerHeight/2)+"px";
+        document.body.appendChild(love);
+        setTimeout(()=>love.remove(),3000);
+    }
+    // Kelopak mawar berjatuhan
+    for(let i=0;i<50;i++){
+        setTimeout(()=>{
+            const petal=document.createElement("div");
+            petal.className="petal";
+            petal.innerHTML="🌹";
+            petal.style.left=Math.random()*100+"vw";
+            petal.style.animationDuration=
+                (4+Math.random()*5)+"s";
+            document.body.appendChild(petal);
+            setTimeout(()=>petal.remove(),9000);
+        },i*150);
+    }
+    setTimeout(()=>{
+        document.getElementById("pesan").style.display="block";
+    },1200);
+}
+``
+
+</script>
+
+</body
